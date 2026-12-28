@@ -1,0 +1,123 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "fragment_shader": "minecraft:post/box_blur",
+      "uniforms": {
+        "BlurConfig": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [
+              1.0,
+              0.0
+            ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 14.0
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "bilinear": true,
+          "target": "minecraft:main",
+          "sampler_name": "In"
+        }
+      ],
+      "vertex_shader": "minecraft:core/screenquad",
+      "output": "swap"
+    },
+    {
+      "fragment_shader": "minecraft:post/box_blur",
+      "uniforms": {
+        "BlurConfig": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 14.0
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "bilinear": true,
+          "target": "swap",
+          "sampler_name": "In"
+        }
+      ],
+      "vertex_shader": "minecraft:core/screenquad",
+      "output": "minecraft:main"
+    },
+    {
+      "fragment_shader": "minecraft:post/box_blur",
+      "uniforms": {
+        "BlurConfig": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [
+              1.0,
+              0.0
+            ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 14.0
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "bilinear": true,
+          "target": "minecraft:main",
+          "sampler_name": "In"
+        }
+      ],
+      "vertex_shader": "minecraft:core/screenquad",
+      "output": "swap"
+    },
+    {
+      "fragment_shader": "minecraft:post/box_blur",
+      "uniforms": {
+        "BlurConfig": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 14.0
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "bilinear": true,
+          "target": "swap",
+          "sampler_name": "In"
+        }
+      ],
+      "vertex_shader": "minecraft:core/screenquad",
+      "output": "minecraft:main"
+    }
+  ]
+}

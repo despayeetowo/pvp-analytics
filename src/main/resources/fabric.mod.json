@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pvpanalytics",
+  "version": "${version}",
+  "name": "PvP Analytics",
+  "description": "Client-side anchor and end crystal performance tracker.",
+  "authors": ["despa"],
+  "license": "MIT",
+  "icon": "assets/pvpanalytics/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.pvpanalytics.PvPAnalyticsClient"] },
+  "mixins": ["pvpanalytics.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
+
+

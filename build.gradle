@@ -1,0 +1,44 @@
+plugins { id 'fabric-loom' version '1.14.10' }
+
+version = project.mod_version
+group = 'dev.pvpanalytics'
+base { archivesName = 'pvp-analytics' }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+java { 
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+}
+
+
+jar {
+    from('LICENSE') { rename { 'LICENSE-pvpanalytics.txt' } }
+}
+
+sourceSets {
+    releaseChecks {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+tasks.register('releaseChecks', JavaExec) {
+    group = 'verification'
+    description = 'Checks timing statistics used in releases.'
+    dependsOn releaseChecksClasses
+    classpath = sourceSets.releaseChecks.runtimeClasspath
+    mainClass = 'dev.pvpanalytics.stats.ReleaseChecks'
+}
+tasks.named('check') { dependsOn tasks.named('releaseChecks') }
